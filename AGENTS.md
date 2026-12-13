@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Exam listings are sample records in `src/data/exams.ts`, mapped to display rows in `src/lib/exam-rows.ts`; components never read the raw data directly. Why: one place to swap in a real data source later.
+- Home section, Central/State filter and view mode live in the `/` route's search params (defaults omitted). Why: shareable links and back-button support.
+- Dates are ISO strings formatted with `src/lib/dates.ts`; anything depending on "today" renders only after hydration via `useToday()`. Why: server and browser timezones differ.
+- Colors come only from tokens in `src/styles.css`; no black or hard-coded color utilities. Why: owner requires a light, navy-on-white look.
