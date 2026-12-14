@@ -75,6 +75,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -88,6 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "GovtExamIndia" },
       { property: "og:description", content: "Government exam online forms, admit cards, answer keys and results." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "GovtExamIndia" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -101,6 +103,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "GovtExamIndia",
+          url: "https://govtexamindia.lovable.app/",
+        }),
       },
     ],
   }),

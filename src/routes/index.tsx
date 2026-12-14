@@ -19,23 +19,26 @@ export const Route = createFileRoute("/")({
     if (search["view"] === "list") out.view = "list";
     return out;
   },
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "GovtExamIndia | Govt exam forms, admit cards, answer keys & results" },
+      { title: "Sarkari Result, Admit Card, Answer Key | GovtExamIndia" },
       {
         name: "description",
         content:
-          "Latest central and state government exam online forms, admit cards, answer keys and results.",
+          "Sarkari result, latest govt job online forms, admit cards and answer keys for central and state government exams in India: SSC, UPSC, Railway, Bank and Police.",
       },
-      { property: "og:title", content: "GovtExamIndia" },
+      { property: "og:title", content: "GovtExamIndia: Govt Exam Forms, Admit Cards, Answer Keys & Results" },
       {
         property: "og:description",
         content:
-          "Latest central and state government exam online forms, admit cards, answer keys and results.",
+          "Sarkari result, latest govt job online forms, admit cards and answer keys for central and state government exams in India: SSC, UPSC, Railway, Bank and Police.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://govtexamindia.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://govtexamindia.lovable.app/" }],
   }),
   component: Index,
 });
@@ -59,10 +62,10 @@ function Index() {
     <>
       <main className="page-enter w-full flex-1 px-4 pt-8 sm:px-6 sm:pt-10 lg:px-10">
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Government exam updates
+          Sarkari Result &amp; Government Exam Updates
         </h1>
         <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-          Central and state, updated daily.
+          Latest govt job online forms, admit cards, answer keys and results. Central and state.
         </p>
         <div className="mt-6">
           <ExamBoard

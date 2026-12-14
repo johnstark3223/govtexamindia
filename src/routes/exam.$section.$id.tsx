@@ -4,21 +4,36 @@ import type { ReactNode } from "react";
 import { Badge, Place, SECTIONS } from "@/components/exam-board";
 import { SiteFooter } from "@/components/site-footer";
 import { useToday } from "@/hooks/use-today";
-import { findRow, isSectionId } from "@/lib/exam-rows";
+import { findRow, isSectionId, type SectionId } from "@/lib/exam-rows";
+
+const SITE_URL = "https://govtexamindia.lovable.app";
+
+// Search-friendly name of each section, used in the page title.
+const SECTION_NAME: Record<SectionId, string> = {
+  forms: "Online Form",
+  admit: "Admit Card",
+  key: "Answer Key",
+  result: "Result",
+};
 
 // One detail page shared by Online Forms, Admit Card, Answer Key and Result.
 export const Route = createFileRoute("/exam/$section/$id")({
+  // Sample records: kept out of the sitemap until real exam data replaces them.
+  staticData: { sitemap: false },
   loader: ({ params }) => {
-    const row = isSectionId(params.section) ? findRow(params.section, params.id, null) : null;
-    if (!row) throw notFound();
-    return { title: row.title, org: row.org };
+    const section = params.section;
+    const row = isSectionId(section) ? findRow(section, params.id, null) : null;
+    if (!row || !isSectionId(section)) throw notFound();
+    return { title: row.title, org: row.org, post: row.post, kind: SECTION_NAME[section] };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     if (!loaderData) {
       return { meta: [{ title: "GovtExamIndia" }, { name: "robots", content: "noindex" }] };
     }
-    const title = `${loaderData.title} | GovtExamIndia`;
-    const description = `${loaderData.title}, ${loaderData.org}: dates and details.`;
+    const name = `${loaderData.title} ${loaderData.kind}`;
+    const title = `${name} | GovtExamIndia`;
+    const description = `${name}: ${loaderData.org}, ${loaderData.post}. Important dates and details.`;
+    const url = `${SITE_URL}/exam/${params.section}/${params.id}`;
     return {
       meta: [
         { title },
@@ -26,8 +41,10 @@ export const Route = createFileRoute("/exam/$section/$id")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
         { name: "twitter:card", content: "summary" },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: ExamPage,
