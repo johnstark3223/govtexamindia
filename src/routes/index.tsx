@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExamBoard, type ScopeFilter, type ViewMode } from "@/components/exam-board";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import type { SectionId } from "@/lib/exam-rows";
 
 type HomeSearch = { tab?: SectionId; scope?: ScopeFilter; view?: ViewMode };
@@ -57,9 +56,8 @@ function Index() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 sm:px-6 sm:pt-12">
+    <>
+      <main className="page-enter w-full flex-1 px-4 pt-8 sm:px-6 sm:pt-10 lg:px-10">
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Government exam updates
         </h1>
@@ -78,6 +76,6 @@ function Index() {
         </div>
       </main>
       <SiteFooter />
-    </div>
+    </>
   );
 }

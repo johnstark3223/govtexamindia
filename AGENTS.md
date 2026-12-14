@@ -34,3 +34,5 @@ use the editor.
 - Home section, Central/State filter and view mode live in the `/` route's search params (defaults omitted). Why: shareable links and back-button support.
 - Dates are ISO strings formatted with `src/lib/dates.ts`; anything depending on "today" renders only after hydration via `useToday()`. Why: server and browser timezones differ.
 - Colors come only from tokens in `src/styles.css`; no black or hard-coded color utilities. Why: owner requires a light, navy-on-white look.
+- The site header lives in `src/routes/__root.tsx`; pages render only `<main className="page-enter ...">` and their footer. Why: the header stays in place while pages change, so navigation feels smooth.
+- Exam details are one shared route, `/exam/$section/$id`, fed by `findRow` in `src/lib/exam-rows.ts`. Why: owner wants the same detail page for all four sections.

@@ -6,7 +6,7 @@ import { SocialLinks, WHATSAPP_URL } from "@/components/social-links";
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-border bg-card">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div className="w-full px-4 py-10 sm:px-6 lg:px-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="space-y-3">
             <Brand />

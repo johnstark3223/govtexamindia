@@ -17,7 +17,7 @@ export type Row = {
   /** The two dates shown on the card and in the list. */
   facts: [Fact, Fact];
   badge: { label: string; tone: Tone } | null;
-  /** Everything shown in the side panel. */
+  /** Everything shown on the detail page. */
   details: Fact[];
 };
 
@@ -133,4 +133,14 @@ export function buildRows(section: SectionId, today: Date | null): Row[] {
         };
       });
   }
+}
+
+const SECTION_IDS: readonly SectionId[] = ["forms", "admit", "key", "result"];
+
+export function isSectionId(value: string): value is SectionId {
+  return (SECTION_IDS as readonly string[]).includes(value);
+}
+
+export function findRow(section: SectionId, id: string, today: Date | null): Row | null {
+  return buildRows(section, today).find((r) => r.id === id) ?? null;
 }

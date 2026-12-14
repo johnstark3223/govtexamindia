@@ -11,14 +11,8 @@ import {
   Trophy,
 } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { Input } from "@/components/ui/input";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { useToday } from "@/hooks/use-today";
 import { buildRows, SECTION_COUNTS, type Row, type SectionId, type Tone } from "@/lib/exam-rows";
 import { cn } from "@/lib/utils";
@@ -46,7 +40,7 @@ const TONE: Record<Tone, string> = {
   muted: "bg-muted text-muted-foreground",
 };
 
-function Badge({ badge }: { badge: Row["badge"] }) {
+export function Badge({ badge }: { badge: Row["badge"] }) {
   if (!badge) return null;
   return (
     <span
@@ -60,7 +54,7 @@ function Badge({ badge }: { badge: Row["badge"] }) {
   );
 }
 
-function Place({ row }: { row: Row }) {
+export function Place({ row }: { row: Row }) {
   return (
     <span className="inline-flex min-w-0 items-center gap-1 text-xs font-medium text-muted-foreground">
       <MapPin className="size-3.5 shrink-0" />
@@ -71,11 +65,11 @@ function Place({ row }: { row: Row }) {
   );
 }
 
-function ExamCard({ row, onOpen }: { row: Row; onOpen: () => void }) {
+function ExamCard({ row, section }: { row: Row; section: SectionId }) {
   return (
-    <button
-      type="button"
-      onClick={onOpen}
+    <Link
+      to="/exam/$section/$id"
+      params={{ section, id: row.id }}
       className="group flex h-full w-full flex-col rounded-xl border border-border bg-card p-5 text-left shadow-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
@@ -106,15 +100,15 @@ function ExamCard({ row, onOpen }: { row: Row; onOpen: () => void }) {
         View details
         <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
       </span>
-    </button>
+    </Link>
   );
 }
 
-function ExamListRow({ row, onOpen }: { row: Row; onOpen: () => void }) {
+function ExamListRow({ row, section }: { row: Row; section: SectionId }) {
   return (
-    <button
-      type="button"
-      onClick={onOpen}
+    <Link
+      to="/exam/$section/$id"
+      params={{ section, id: row.id }}
       className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-4 text-left transition-colors hover:bg-accent/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_auto_auto] md:px-5"
     >
       <div className="min-w-0">
@@ -140,7 +134,7 @@ function ExamListRow({ row, onOpen }: { row: Row; onOpen: () => void }) {
         <Badge badge={row.badge} />
       </div>
       <ChevronRight className="hidden size-4 text-muted-foreground md:block" />
-    </button>
+    </Link>
   );
 }
 
@@ -161,7 +155,6 @@ export function ExamBoard({
 }) {
   const today = useToday();
   const [query, setQuery] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
   const rows = useMemo(() => buildRows(section, today), [section, today]);
@@ -171,8 +164,6 @@ export function ExamBoard({
       (scope === "all" || r.scope === scope) &&
       (q === "" || `${r.title} ${r.org} ${r.post} ${r.state}`.toLowerCase().includes(q)),
   );
-  const open = rows.find((r) => r.id === openId) ?? null;
-  const sectionLabel = SECTIONS.find((s) => s.id === section)?.label ?? "";
 
   // Swipe left / right on the list moves between All, Central and State.
   function onTouchStart(e: TouchEvent) {
@@ -309,10 +300,10 @@ export function ExamBoard({
             Nothing found.
           </p>
         ) : view === "cards" ? (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((r) => (
               <li key={r.id}>
-                <ExamCard row={r} onOpen={() => setOpenId(r.id)} />
+                <ExamCard row={r} section={section} />
               </li>
             ))}
           </ul>
@@ -320,39 +311,12 @@ export function ExamBoard({
           <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card shadow-card">
             {visible.map((r) => (
               <li key={r.id}>
-                <ExamListRow row={r} onOpen={() => setOpenId(r.id)} />
+                <ExamListRow row={r} section={section} />
               </li>
             ))}
           </ul>
         )}
       </div>
-
-      <Sheet open={open !== null} onOpenChange={(o) => !o && setOpenId(null)}>
-        <SheetContent className="w-full overflow-y-auto sm:max-w-md">
-          {open && (
-            <>
-              <SheetHeader className="space-y-2 text-left">
-                <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                  {sectionLabel}
-                </p>
-                <SheetTitle className="text-xl leading-snug">{open.title}</SheetTitle>
-                <SheetDescription>{open.org}</SheetDescription>
-                <div>
-                  <Badge badge={open.badge} />
-                </div>
-              </SheetHeader>
-              <dl className="mt-6 divide-y divide-border rounded-xl border border-border">
-                {open.details.map((d) => (
-                  <div key={d.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-3 px-4 py-3">
-                    <dt className="text-sm text-muted-foreground">{d.label}</dt>
-                    <dd className="text-sm font-semibold text-foreground">{d.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </>
-          )}
-        </SheetContent>
-      </Sheet>
     </div>
   );
 }
