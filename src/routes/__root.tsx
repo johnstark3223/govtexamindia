@@ -83,13 +83,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GovtExamIndia" },
+      { title: "GovtIndiaExam" },
       { name: "description", content: "Government exam online forms, admit cards, answer keys and results." },
-      { name: "author", content: "GovtExamIndia" },
-      { property: "og:title", content: "GovtExamIndia" },
+      { name: "author", content: "GovtIndiaExam" },
+      { property: "og:title", content: "GovtIndiaExam" },
       { property: "og:description", content: "Government exam online forms, admit cards, answer keys and results." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "GovtExamIndia" },
+      { property: "og:site_name", content: "GovtIndiaExam" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -111,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "GovtExamIndia",
+          name: "GovtIndiaExam",
           url: "https://govtexamindia.lovable.app/",
         }),
       },

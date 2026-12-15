@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 export function Brand() {
   return (
-    <Link to="/" className="flex shrink-0 items-center" aria-label="GovtExamIndia home">
-      <img src={logo.url} alt="GovtExamIndia" width={83} height={44} className="h-11 w-auto" />
+    <Link to="/" className="flex shrink-0 items-center" aria-label="GovtIndiaExam home">
+      <img src={logo.url} alt="GovtIndiaExam" width={83} height={44} className="h-11 w-auto" />
     </Link>
   );
 }

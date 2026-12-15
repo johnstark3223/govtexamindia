@@ -9,10 +9,10 @@ export const Route = createFileRoute("/login")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "Login | GovtExamIndia" },
-      { name: "description", content: "Log in to your GovtExamIndia account." },
-      { property: "og:title", content: "Login | GovtExamIndia" },
-      { property: "og:description", content: "Log in to your GovtExamIndia account." },
+      { title: "Login | GovtIndiaExam" },
+      { name: "description", content: "Log in to your GovtIndiaExam account." },
+      { property: "og:title", content: "Login | GovtIndiaExam" },
+      { property: "og:description", content: "Log in to your GovtIndiaExam account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

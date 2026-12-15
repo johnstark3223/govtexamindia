@@ -27,7 +27,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mt-8 border-t border-border pt-6 text-xs text-muted-foreground">
-          © 2026 GovtExamIndia
+          © 2026 GovtIndiaExam
         </p>
       </div>
     </footer>

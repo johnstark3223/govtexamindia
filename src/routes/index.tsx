@@ -22,13 +22,13 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Sarkari Result, Admit Card, Answer Key | GovtExamIndia" },
+      { title: "Sarkari Result, Admit Card, Answer Key | GovtIndiaExam" },
       {
         name: "description",
         content:
           "Sarkari result, latest govt job online forms, admit cards and answer keys for central and state government exams in India: SSC, UPSC, Railway, Bank and Police.",
       },
-      { property: "og:title", content: "GovtExamIndia: Govt Exam Forms, Admit Cards, Answer Keys & Results" },
+      { property: "og:title", content: "GovtIndiaExam: Govt Exam Forms, Admit Cards, Answer Keys & Results" },
       {
         property: "og:description",
         content:

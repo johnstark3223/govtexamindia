@@ -28,10 +28,10 @@ export const Route = createFileRoute("/exam/$section/$id")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
-      return { meta: [{ title: "GovtExamIndia" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "GovtIndiaExam" }, { name: "robots", content: "noindex" }] };
     }
     const name = `${loaderData.title} ${loaderData.kind}`;
-    const title = `${name} | GovtExamIndia`;
+    const title = `${name} | GovtIndiaExam`;
     const description = `${name}: ${loaderData.org}, ${loaderData.post}. Important dates and details.`;
     const url = `${SITE_URL}/exam/${params.section}/${params.id}`;
     return {
