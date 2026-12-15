@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 // Placeholder handles: swap in the real profile links.
 export const WHATSAPP_URL = "https://whatsapp.com/channel/govtexamindia";
+export const TELEGRAM_URL = "https://t.me/govtexamindia";
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -18,7 +19,7 @@ const LINKS: { name: string; href: string; icon: ReactNode }[] = [
   { name: "X", href: "https://x.com/govtexamindia", icon: <XIcon className="size-3.5" /> },
   { name: "YouTube", href: "https://youtube.com/@govtexamindia", icon: <Youtube className="size-4" /> },
   { name: "WhatsApp", href: WHATSAPP_URL, icon: <MessageCircle className="size-4" /> },
-  { name: "Telegram", href: "https://t.me/govtexamindia", icon: <Send className="size-4" /> },
+  { name: "Telegram", href: TELEGRAM_URL, icon: <Send className="size-4" /> },
 ];
 
 export function SocialLinks() {

@@ -1,4 +1,6 @@
 // Sample data only. Replace with real records when a data source is connected.
+import type { QualLevel } from "@/lib/qualification";
+
 export type Scope = "central" | "state";
 
 type Base = {
@@ -16,6 +18,8 @@ export type FormItem = Base & {
   startDate: string;
   lastDate: string;
   qualification: string;
+  /** Lowest qualification that can apply; drives the qualification filter. */
+  minQualification: QualLevel;
   fee: string;
   ageLimit: string;
 };
@@ -52,6 +56,7 @@ export const forms: FormItem[] = [
     startDate: "2026-11-25",
     lastDate: "2026-12-24",
     qualification: "Graduate",
+    minQualification: "graduate",
     fee: "₹100 (Gen/OBC), Nil (SC/ST/Women)",
     ageLimit: "18–32 years",
   },
@@ -66,6 +71,7 @@ export const forms: FormItem[] = [
     startDate: "2026-11-20",
     lastDate: "2026-12-16",
     qualification: "Graduate",
+    minQualification: "graduate",
     fee: "₹850 (Gen/OBC), ₹175 (SC/ST)",
     ageLimit: "20–28 years",
   },
@@ -80,6 +86,7 @@ export const forms: FormItem[] = [
     startDate: "2026-12-05",
     lastDate: "2027-01-10",
     qualification: "12th pass",
+    minQualification: "12th",
     fee: "₹400",
     ageLimit: "18–25 years",
   },
@@ -94,6 +101,7 @@ export const forms: FormItem[] = [
     startDate: "2026-12-01",
     lastDate: "2027-01-05",
     qualification: "Graduate",
+    minQualification: "graduate",
     fee: "₹500 (Gen/OBC), ₹250 (SC/ST/Women)",
     ageLimit: "18–33 years",
   },
@@ -108,6 +116,7 @@ export const forms: FormItem[] = [
     startDate: "2026-12-10",
     lastDate: "2027-01-15",
     qualification: "Graduate with B.Ed / D.El.Ed",
+    minQualification: "graduate",
     fee: "₹750",
     ageLimit: "21–37 years",
   },
@@ -122,6 +131,7 @@ export const forms: FormItem[] = [
     startDate: "2026-11-28",
     lastDate: "2026-12-27",
     qualification: "Graduate with computer certificate",
+    minQualification: "graduate",
     fee: "₹600 (Gen), ₹400 (Reserved)",
     ageLimit: "18–40 years",
   },
@@ -136,6 +146,7 @@ export const forms: FormItem[] = [
     startDate: "2026-12-09",
     lastDate: "2026-12-30",
     qualification: "12th pass",
+    minQualification: "12th",
     fee: "₹100 (Gen/OBC), Nil (SC/ST/Women)",
     ageLimit: "16.5–19.5 years",
   },
@@ -150,8 +161,69 @@ export const forms: FormItem[] = [
     startDate: "2026-12-12",
     lastDate: "2027-01-11",
     qualification: "Graduate",
+    minQualification: "graduate",
     fee: "₹500 (Gen), ₹250 (Reserved)",
     ageLimit: "21–40 years",
+  },
+  {
+    id: "ssc-mts-2027",
+    title: "SSC MTS & Havaldar 2027",
+    org: "Staff Selection Commission",
+    post: "Multi Tasking Staff, Havaldar",
+    scope: "central",
+    state: "All India",
+    vacancies: 9583,
+    startDate: "2026-12-08",
+    lastDate: "2027-01-07",
+    qualification: "10th pass",
+    minQualification: "10th",
+    fee: "₹100 (Gen/OBC), Nil (SC/ST/Women)",
+    ageLimit: "18–27 years",
+  },
+  {
+    id: "rrb-je-2026",
+    title: "RRB Junior Engineer 2026",
+    org: "Railway Recruitment Board",
+    post: "Junior Engineer, Depot Material Superintendent",
+    scope: "central",
+    state: "All India",
+    vacancies: 7951,
+    startDate: "2026-12-03",
+    lastDate: "2027-01-02",
+    qualification: "Diploma in Engineering",
+    minQualification: "diploma",
+    fee: "₹500 (Gen/OBC), ₹250 (SC/ST/Women)",
+    ageLimit: "18–33 years",
+  },
+  {
+    id: "kvs-pgt-2026",
+    title: "KVS PGT Recruitment 2026",
+    org: "Kendriya Vidyalaya Sangathan",
+    post: "Post Graduate Teacher",
+    scope: "central",
+    state: "All India",
+    vacancies: 1409,
+    startDate: "2026-12-06",
+    lastDate: "2027-01-04",
+    qualification: "Post Graduate with B.Ed",
+    minQualification: "postgraduate",
+    fee: "₹1,500 (Gen/OBC), Nil (SC/ST)",
+    ageLimit: "Up to 40 years",
+  },
+  {
+    id: "uphesc-asst-professor-2026",
+    title: "UP Assistant Professor Bharti 2026",
+    org: "UP Education Service Selection Commission",
+    post: "Assistant Professor",
+    scope: "state",
+    state: "Uttar Pradesh",
+    vacancies: 1017,
+    startDate: "2026-12-11",
+    lastDate: "2027-01-12",
+    qualification: "PhD in the subject",
+    minQualification: "phd",
+    fee: "₹2,000 (Gen/OBC), ₹1,000 (SC/ST)",
+    ageLimit: "Up to 62 years",
   },
 ];
 

@@ -2,6 +2,7 @@ import {
   CalendarDays,
   ChevronRight,
   FileText,
+  GraduationCap,
   IdCard,
   KeyRound,
   LayoutGrid,
@@ -15,6 +16,7 @@ import { Link } from "@tanstack/react-router";
 import { Input } from "@/components/ui/input";
 import { useToday } from "@/hooks/use-today";
 import { buildRows, SECTION_COUNTS, type Row, type SectionId, type Tone } from "@/lib/exam-rows";
+import { QUAL_LEVELS, qualifies, qualLabel, type QualLevel } from "@/lib/qualification";
 import { cn } from "@/lib/utils";
 
 export type ScopeFilter = "all" | "central" | "state";
@@ -142,16 +144,21 @@ export function ExamBoard({
   section,
   scope,
   view,
+  qual,
   onSection,
   onScope,
   onView,
+  onQual,
 }: {
   section: SectionId;
   scope: ScopeFilter;
   view: ViewMode;
+  /** Visitor's qualification; only narrows Online Forms. */
+  qual: QualLevel | null;
   onSection: (s: SectionId) => void;
   onScope: (s: ScopeFilter) => void;
   onView: (v: ViewMode) => void;
+  onQual: (q: QualLevel | null) => void;
 }) {
   const today = useToday();
   const [query, setQuery] = useState("");
@@ -159,9 +166,11 @@ export function ExamBoard({
 
   const rows = useMemo(() => buildRows(section, today), [section, today]);
   const q = query.trim().toLowerCase();
+  const activeQual = section === "forms" ? qual : null;
   const visible = rows.filter(
     (r) =>
       (scope === "all" || r.scope === scope) &&
+      (!activeQual || !r.minQualification || qualifies(activeQual, r.minQualification)) &&
       (q === "" || `${r.title} ${r.org} ${r.post} ${r.state}`.toLowerCase().includes(q)),
   );
 
@@ -288,6 +297,53 @@ export function ExamBoard({
           </div>
         </div>
       </div>
+
+      {section === "forms" && (
+        <div
+          role="group"
+          aria-label="Your qualification"
+          className="mt-4 rounded-xl border border-border bg-card p-4"
+        >
+          <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+            <GraduationCap className="size-4 shrink-0 text-primary" />
+            Your qualification
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {QUAL_LEVELS.map((l) => {
+              const on = l.id === qual;
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => onQual(on ? null : l.id)}
+                  className={cn(
+                    "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                    on
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-muted-foreground hover:border-primary hover:text-primary",
+                  )}
+                >
+                  {l.label}
+                </button>
+              );
+            })}
+          </div>
+          {qual && (
+            <p className="mt-3 text-sm text-muted-foreground" data-testid="qual-summary">
+              {visible.length} {visible.length === 1 ? "form" : "forms"} you can apply for with{" "}
+              {qualLabel(qual)}.{" "}
+              <button
+                type="button"
+                onClick={() => onQual(null)}
+                className="font-semibold text-primary underline-offset-2 hover:underline"
+              >
+                Show all
+              </button>
+            </p>
+          )}
+        </div>
+      )}
 
       <div
         className="mt-5 min-h-64 touch-pan-y"

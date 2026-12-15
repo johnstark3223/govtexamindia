@@ -38,3 +38,4 @@ use the editor.
 - Exam details are one shared route, `/exam/$section/$id`, fed by `findRow` in `src/lib/exam-rows.ts`. Why: owner wants the same detail page for all four sections.
 - Every route sets `staticData.sitemap`; `/sitemap.xml` (`src/lib/sitemap.ts`) is built from those decisions. Why: new public pages reach Google without a hand-kept list.
 - Public pages set a self-referencing canonical and `og:url` on the published site address, with search keywords in the title and description. Why: owner wants search traffic.
+- Qualification matching lives in `src/lib/qualification.ts` (`qualifies`); each online form carries `minQualification`, and the chosen level is the `/` route's `qual` search param. Why: one rule for who can apply, shareable like the other filters.

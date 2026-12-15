@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExamBoard, type ScopeFilter, type ViewMode } from "@/components/exam-board";
+import { QuickLinks } from "@/components/quick-links";
 import { SiteFooter } from "@/components/site-footer";
 import type { SectionId } from "@/lib/exam-rows";
+import { isQualLevel, type QualLevel } from "@/lib/qualification";
 
-type HomeSearch = { tab?: SectionId; scope?: ScopeFilter; view?: ViewMode };
+type HomeSearch = { tab?: SectionId; scope?: ScopeFilter; view?: ViewMode; qual?: QualLevel };
 
 const TABS: readonly string[] = ["admit", "key", "result"];
 const SCOPES: readonly string[] = ["central", "state"];
@@ -17,6 +19,8 @@ export const Route = createFileRoute("/")({
     if (typeof tab === "string" && TABS.includes(tab)) out.tab = tab as SectionId;
     if (typeof scope === "string" && SCOPES.includes(scope)) out.scope = scope as ScopeFilter;
     if (search["view"] === "list") out.view = "list";
+    const qual = search["qual"];
+    if (isQualLevel(qual)) out.qual = qual;
     return out;
   },
   staticData: { sitemap: true },
@@ -49,19 +53,27 @@ function Index() {
   const section: SectionId = search.tab ?? "forms";
   const scope: ScopeFilter = search.scope ?? "all";
   const view: ViewMode = search.view ?? "cards";
+  const qual: QualLevel | null = search.qual ?? null;
 
-  function go(next: { section: SectionId; scope: ScopeFilter; view: ViewMode }) {
+  function go(next: {
+    section: SectionId;
+    scope: ScopeFilter;
+    view: ViewMode;
+    qual: QualLevel | null;
+  }) {
     const clean: HomeSearch = {};
     if (next.section !== "forms") clean.tab = next.section;
     if (next.scope !== "all") clean.scope = next.scope;
     if (next.view !== "cards") clean.view = next.view;
+    if (next.qual) clean.qual = next.qual;
     void navigate({ to: ".", search: clean, replace: true, resetScroll: false });
   }
 
   return (
     <>
       <main className="page-enter w-full flex-1 px-4 pt-8 sm:px-6 sm:pt-10 lg:px-10">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <QuickLinks />
+        <h1 className="mt-8 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Sarkari Result &amp; Government Exam Updates
         </h1>
         <p className="mt-1 text-sm text-muted-foreground sm:text-base">
@@ -72,9 +84,11 @@ function Index() {
             section={section}
             scope={scope}
             view={view}
-            onSection={(s) => go({ section: s, scope, view })}
-            onScope={(s) => go({ section, scope: s, view })}
-            onView={(v) => go({ section, scope, view: v })}
+            qual={qual}
+            onSection={(s) => go({ section: s, scope, view, qual })}
+            onScope={(s) => go({ section, scope: s, view, qual })}
+            onView={(v) => go({ section, scope, view: v, qual })}
+            onQual={(q) => go({ section, scope, view, qual: q })}
           />
         </div>
       </main>
