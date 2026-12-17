@@ -1,6 +1,19 @@
 import { Link } from "@tanstack/react-router";
+import { Menu } from "lucide-react";
 import logo from "@/assets/govtexam-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+export const NAV = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About Us" },
+  { to: "/contact", label: "Contact Us" },
+] as const;
 
 export function Brand() {
   return (
@@ -13,16 +26,44 @@ export function Brand() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-sm">
-      <div className="grid h-16 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6 lg:px-10">
+      <div className="grid h-16 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6 lg:px-10">
         <Brand />
-        <nav className="flex shrink-0 items-center gap-2" aria-label="Account">
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/login">Login</Link>
-          </Button>
-          <Button asChild size="sm">
-            <Link to="/register">Register</Link>
-          </Button>
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+          {NAV.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: true, includeSearch: false }}
+              className="rounded-md px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[status=active]:bg-accent data-[status=active]:text-primary"
+            >
+              {n.label}
+            </Link>
+          ))}
         </nav>
+        <div className="col-start-3 flex shrink-0 items-center gap-2">
+          <nav className="flex items-center gap-2" aria-label="Account">
+            <Button asChild variant="ghost" size="sm">
+              <Link to="/login">Login</Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link to="/register">Register</Link>
+            </Button>
+          </nav>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" className="md:hidden" aria-label="Menu">
+                <Menu className="size-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-44">
+              {NAV.map((n) => (
+                <DropdownMenuItem key={n.to} asChild>
+                  <Link to={n.to}>{n.label}</Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
     </header>
   );

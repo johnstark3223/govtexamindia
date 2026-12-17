@@ -1,6 +1,6 @@
 import { admitCards, answerKeys, forms, results, type Scope } from "@/data/exams";
 import { daysLeft, formatDate } from "@/lib/dates";
-import type { QualLevel } from "@/lib/qualification";
+import type { QualLevel, Stream } from "@/lib/qualification";
 
 export type SectionId = "forms" | "admit" | "key" | "result";
 export type Tone = "success" | "warning" | "info" | "muted";
@@ -18,8 +18,10 @@ export type Row = {
   /** The two dates shown on the card and in the list. */
   facts: [Fact, Fact];
   badge: { label: string; tone: Tone } | null;
-  /** Online forms only: lowest qualification that can apply. */
-  minQualification?: QualLevel;
+  /** Lowest qualification the exam is open to. */
+  minQualification: QualLevel;
+  /** Set only when the exam needs a degree in particular streams. */
+  streams?: Stream[];
   /** Everything shown on the detail page. */
   details: Fact[];
 };

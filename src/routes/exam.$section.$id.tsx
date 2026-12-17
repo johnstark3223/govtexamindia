@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { Badge, Place, SECTIONS } from "@/components/exam-board";
 import { SiteFooter } from "@/components/site-footer";
+import { StateMap } from "@/components/state-map";
 import { useToday } from "@/hooks/use-today";
 import { findRow, isSectionId, type SectionId } from "@/lib/exam-rows";
 
@@ -104,7 +105,9 @@ function ExamPage() {
 
       <div className="mt-5 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-8">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-          <div className="min-w-0">
+          <div className="grid min-w-0 gap-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start">
+            <StateMap scope={row.scope} state={row.state} className="size-16 p-2.5" />
+            <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-primary">{label}</p>
             <h1 className="mt-2 text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl">
               {row.title}
@@ -113,6 +116,7 @@ function ExamPage() {
             <div className="mt-3">
               <Place row={row} />
             </div>
+          </div>
           </div>
           <Badge badge={row.badge} />
         </div>

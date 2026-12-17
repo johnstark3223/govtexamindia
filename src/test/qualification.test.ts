@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildRows } from "@/lib/exam-rows";
-import { qualifies } from "@/lib/qualification";
+import { matchesExam, qualifies } from "@/lib/qualification";
 
 describe("qualifies", () => {
   it("lets a higher qualification apply to forms that need a lower one", () => {
@@ -22,7 +22,32 @@ describe("qualifies", () => {
     expect(qualifies("graduate", "diploma")).toBe(false);
   });
 
-  it("every online form carries a required qualification", () => {
-    expect(buildRows("forms", null).every((r) => r.minQualification !== undefined)).toBe(true);
+  it("every exam in all four sections carries a required qualification", () => {
+    for (const section of ["forms", "admit", "key", "result"] as const) {
+      expect(buildRows(section, null).every((r) => r.minQualification !== undefined)).toBe(true);
+    }
+  });
+});
+
+describe("matchesExam", () => {
+  const teacher = { minQualification: "graduate", streams: ["education"] } as const;
+  const clerk = { minQualification: "graduate" } as const;
+
+  it("ignores the degree until the person names one", () => {
+    expect(matchesExam("graduate", null, teacher)).toBe(true);
+  });
+
+  it("hides an exam that needs another degree", () => {
+    expect(matchesExam("graduate", "arts", teacher)).toBe(false);
+    expect(matchesExam("graduate", "education", teacher)).toBe(true);
+  });
+
+  it("shows exams open to any degree whatever the person holds", () => {
+    expect(matchesExam("graduate", "science", clerk)).toBe(true);
+    expect(matchesExam("postgraduate", "management", clerk)).toBe(true);
+  });
+
+  it("still needs a high enough qualification", () => {
+    expect(matchesExam("12th", null, clerk)).toBe(false);
   });
 });

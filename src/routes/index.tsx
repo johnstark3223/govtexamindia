@@ -1,17 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExamBoard, type ScopeFilter, type ViewMode } from "@/components/exam-board";
-import { QuickLinks } from "@/components/quick-links";
+import { QualificationFinder } from "@/components/qualification-finder";
+import { AlertsBanner, FreeTools } from "@/components/quick-links";
 import { SiteFooter } from "@/components/site-footer";
 import type { SectionId } from "@/lib/exam-rows";
-import { isQualLevel, type QualLevel } from "@/lib/qualification";
+import { isDegreeOf, isQualLevel, type QualLevel, type Stream } from "@/lib/qualification";
 
-type HomeSearch = { tab?: SectionId; scope?: ScopeFilter; view?: ViewMode; qual?: QualLevel };
+type HomeSearch = {
+  tab?: SectionId;
+  scope?: ScopeFilter;
+  view?: ViewMode;
+  qual?: QualLevel;
+  deg?: Stream;
+};
+
+type HomeState = {
+  section: SectionId;
+  scope: ScopeFilter;
+  view: ViewMode;
+  qual: QualLevel | null;
+  stream: Stream | null;
+};
 
 const TABS: readonly string[] = ["admit", "key", "result"];
 const SCOPES: readonly string[] = ["central", "state"];
 
 export const Route = createFileRoute("/")({
-  // Defaults (forms / all / cards) stay out of the URL.
+  // Defaults (forms / all / cards / no qualification) stay out of the URL.
   validateSearch: (search: Record<string, unknown>): HomeSearch => {
     const out: HomeSearch = {};
     const tab = search["tab"];
@@ -20,7 +35,11 @@ export const Route = createFileRoute("/")({
     if (typeof scope === "string" && SCOPES.includes(scope)) out.scope = scope as ScopeFilter;
     if (search["view"] === "list") out.view = "list";
     const qual = search["qual"];
-    if (isQualLevel(qual)) out.qual = qual;
+    if (isQualLevel(qual)) {
+      out.qual = qual;
+      const deg = search["deg"];
+      if (isDegreeOf(qual, deg)) out.deg = deg;
+    }
     return out;
   },
   staticData: { sitemap: true },
@@ -50,47 +69,65 @@ export const Route = createFileRoute("/")({
 function Index() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const section: SectionId = search.tab ?? "forms";
-  const scope: ScopeFilter = search.scope ?? "all";
-  const view: ViewMode = search.view ?? "cards";
-  const qual: QualLevel | null = search.qual ?? null;
+  const state: HomeState = {
+    section: search.tab ?? "forms",
+    scope: search.scope ?? "all",
+    view: search.view ?? "cards",
+    qual: search.qual ?? null,
+    stream: search.deg ?? null,
+  };
 
-  function go(next: {
-    section: SectionId;
-    scope: ScopeFilter;
-    view: ViewMode;
-    qual: QualLevel | null;
-  }) {
+  function go(patch: Partial<HomeState>) {
+    const next = { ...state, ...patch };
     const clean: HomeSearch = {};
     if (next.section !== "forms") clean.tab = next.section;
     if (next.scope !== "all") clean.scope = next.scope;
     if (next.view !== "cards") clean.view = next.view;
-    if (next.qual) clean.qual = next.qual;
+    if (next.qual) {
+      clean.qual = next.qual;
+      if (next.stream) clean.deg = next.stream;
+    }
     void navigate({ to: ".", search: clean, replace: true, resetScroll: false });
   }
 
   return (
     <>
-      <main className="page-enter w-full flex-1 px-4 pt-8 sm:px-6 sm:pt-10 lg:px-10">
-        <QuickLinks />
-        <h1 className="mt-8 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Sarkari Result &amp; Government Exam Updates
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-          Latest govt job online forms, admit cards, answer keys and results. Central and state.
-        </p>
-        <div className="mt-6">
-          <ExamBoard
-            section={section}
-            scope={scope}
-            view={view}
-            qual={qual}
-            onSection={(s) => go({ section: s, scope, view, qual })}
-            onScope={(s) => go({ section, scope: s, view, qual })}
-            onView={(v) => go({ section, scope, view: v, qual })}
-            onQual={(q) => go({ section, scope, view, qual: q })}
-          />
-        </div>
+      <main className="page-enter w-full flex-1 space-y-8 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-10">
+        <AlertsBanner />
+        <FreeTools />
+        <QualificationFinder
+          qual={state.qual}
+          stream={state.stream}
+          onChange={(qual, stream) => go({ qual, stream })}
+        />
+        <section aria-labelledby="updates-title">
+          <div className="border-l-4 border-primary pl-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+              Latest updates
+            </p>
+            <h1
+              id="updates-title"
+              className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+            >
+              <span className="text-primary">Sarkari Result</span> &amp; Government Exam Updates
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+              Latest govt job online forms, admit cards, answer keys and results. Central and state.
+            </p>
+          </div>
+          <div className="mt-6">
+            <ExamBoard
+              section={state.section}
+              scope={state.scope}
+              view={state.view}
+              qual={state.qual}
+              stream={state.stream}
+              onSection={(section) => go({ section })}
+              onScope={(scope) => go({ scope })}
+              onView={(view) => go({ view })}
+            />
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </>

@@ -1,5 +1,5 @@
 // Sample data only. Replace with real records when a data source is connected.
-import type { QualLevel } from "@/lib/qualification";
+import type { QualLevel, Stream } from "@/lib/qualification";
 
 export type Scope = "central" | "state";
 
@@ -12,14 +12,16 @@ type Base = {
   /** "All India" for central exams, the state name otherwise. */
   state: string;
   vacancies: number;
+  /** Lowest qualification the exam is open to; drives the qualification matcher. */
+  minQualification: QualLevel;
+  /** Set only when the exam needs a degree in particular streams. */
+  streams?: Stream[];
 };
 
 export type FormItem = Base & {
   startDate: string;
   lastDate: string;
   qualification: string;
-  /** Lowest qualification that can apply; drives the qualification filter. */
-  minQualification: QualLevel;
   fee: string;
   ageLimit: string;
 };
@@ -107,6 +109,7 @@ export const forms: FormItem[] = [
   },
   {
     id: "bpsc-tre-4",
+    streams: ["education"],
     title: "Bihar BPSC TRE 4.0",
     org: "Bihar Public Service Commission",
     post: "School Teacher (Class 1–12)",
@@ -182,6 +185,7 @@ export const forms: FormItem[] = [
   },
   {
     id: "rrb-je-2026",
+    streams: ["engineering"],
     title: "RRB Junior Engineer 2026",
     org: "Railway Recruitment Board",
     post: "Junior Engineer, Depot Material Superintendent",
@@ -230,6 +234,7 @@ export const forms: FormItem[] = [
 export const admitCards: AdmitItem[] = [
   {
     id: "ssc-chsl-tier1-admit",
+    minQualification: "12th",
     title: "SSC CHSL 2026 Tier I",
     org: "Staff Selection Commission",
     post: "LDC, JSA, DEO",
@@ -242,6 +247,7 @@ export const admitCards: AdmitItem[] = [
   },
   {
     id: "rrb-group-d-admit",
+    minQualification: "10th",
     title: "RRB Group D 2026",
     org: "Railway Recruitment Board",
     post: "Track Maintainer, Helper, Pointsman",
@@ -254,6 +260,7 @@ export const admitCards: AdmitItem[] = [
   },
   {
     id: "uppsc-pcs-pre-admit",
+    minQualification: "graduate",
     title: "UPPSC PCS Prelims 2026",
     org: "Uttar Pradesh Public Service Commission",
     post: "SDM, DSP, BDO & others",
@@ -266,6 +273,7 @@ export const admitCards: AdmitItem[] = [
   },
   {
     id: "sbi-po-mains-admit",
+    minQualification: "graduate",
     title: "SBI PO Mains 2026",
     org: "State Bank of India",
     post: "Probationary Officer",
@@ -278,6 +286,7 @@ export const admitCards: AdmitItem[] = [
   },
   {
     id: "mp-police-constable-admit",
+    minQualification: "10th",
     title: "MP Police Constable 2026",
     org: "MP Employees Selection Board",
     post: "Constable (GD)",
@@ -290,6 +299,7 @@ export const admitCards: AdmitItem[] = [
   },
   {
     id: "haryana-cet-admit",
+    minQualification: "12th",
     title: "Haryana CET Group C 2026",
     org: "Haryana Staff Selection Commission",
     post: "Group C Posts",
@@ -305,6 +315,7 @@ export const admitCards: AdmitItem[] = [
 export const answerKeys: AnswerKeyItem[] = [
   {
     id: "ssc-mts-key",
+    minQualification: "10th",
     title: "SSC MTS & Havaldar 2026",
     org: "Staff Selection Commission",
     post: "Multi Tasking Staff, Havaldar",
@@ -318,6 +329,7 @@ export const answerKeys: AnswerKeyItem[] = [
   },
   {
     id: "ctet-dec-key",
+    minQualification: "12th",
     title: "CTET December 2026",
     org: "Central Board of Secondary Education",
     post: "Teacher Eligibility (Paper I & II)",
@@ -331,6 +343,7 @@ export const answerKeys: AnswerKeyItem[] = [
   },
   {
     id: "rpsc-ras-pre-key",
+    minQualification: "graduate",
     title: "RPSC RAS Prelims 2026",
     org: "Rajasthan Public Service Commission",
     post: "RAS, RPS & allied services",
@@ -343,6 +356,7 @@ export const answerKeys: AnswerKeyItem[] = [
   },
   {
     id: "bihar-police-key",
+    minQualification: "12th",
     title: "Bihar Police Constable 2026",
     org: "Central Selection Board of Constable",
     post: "Constable",
@@ -356,6 +370,7 @@ export const answerKeys: AnswerKeyItem[] = [
   },
   {
     id: "ibps-po-pre-key",
+    minQualification: "graduate",
     title: "IBPS PO Prelims 2026",
     org: "Institute of Banking Personnel Selection",
     post: "Probationary Officer",
@@ -368,6 +383,7 @@ export const answerKeys: AnswerKeyItem[] = [
   },
   {
     id: "mahatet-key",
+    minQualification: "12th",
     title: "Maharashtra TET 2026",
     org: "Maharashtra State Council of Examination",
     post: "Teacher Eligibility (Paper I & II)",
@@ -384,6 +400,7 @@ export const answerKeys: AnswerKeyItem[] = [
 export const results: ResultItem[] = [
   {
     id: "upsc-cse-mains-result",
+    minQualification: "graduate",
     title: "UPSC Civil Services Mains 2026",
     org: "Union Public Service Commission",
     post: "IAS, IPS, IFS & others",
@@ -396,6 +413,7 @@ export const results: ResultItem[] = [
   },
   {
     id: "ssc-gd-final-result",
+    minQualification: "10th",
     title: "SSC GD Constable 2026",
     org: "Staff Selection Commission",
     post: "Constable (General Duty)",
@@ -408,6 +426,7 @@ export const results: ResultItem[] = [
   },
   {
     id: "up-lekhpal-result",
+    minQualification: "12th",
     title: "UPSSSC Lekhpal 2026",
     org: "UP Subordinate Services Selection Commission",
     post: "Rajasva Lekhpal",
@@ -420,6 +439,8 @@ export const results: ResultItem[] = [
   },
   {
     id: "rrb-alp-cbt2-result",
+    streams: ["engineering"],
+    minQualification: "diploma",
     title: "RRB ALP CBT 2 2026",
     org: "Railway Recruitment Board",
     post: "Assistant Loco Pilot",
@@ -432,6 +453,7 @@ export const results: ResultItem[] = [
   },
   {
     id: "bpsc-70-pre-result",
+    minQualification: "graduate",
     title: "BPSC 72nd CCE Prelims",
     org: "Bihar Public Service Commission",
     post: "SDM, DSP & allied services",
@@ -444,6 +466,7 @@ export const results: ResultItem[] = [
   },
   {
     id: "gpsc-class12-result",
+    minQualification: "graduate",
     title: "GPSC Class 1 & 2 Prelims 2026",
     org: "Gujarat Public Service Commission",
     post: "Deputy Collector, DySP & others",

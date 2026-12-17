@@ -2,7 +2,6 @@ import {
   CalendarDays,
   ChevronRight,
   FileText,
-  GraduationCap,
   IdCard,
   KeyRound,
   LayoutGrid,
@@ -13,10 +12,11 @@ import {
 } from "lucide-react";
 import { useMemo, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import { Link } from "@tanstack/react-router";
+import { StateMap } from "@/components/state-map";
 import { Input } from "@/components/ui/input";
 import { useToday } from "@/hooks/use-today";
 import { buildRows, SECTION_COUNTS, type Row, type SectionId, type Tone } from "@/lib/exam-rows";
-import { QUAL_LEVELS, qualifies, qualLabel, type QualLevel } from "@/lib/qualification";
+import { degreeLabel, matchesExam, qualLabel, type QualLevel, type Stream } from "@/lib/qualification";
 import { cn } from "@/lib/utils";
 
 export type ScopeFilter = "all" | "central" | "state";
@@ -78,8 +78,13 @@ function ExamCard({ row, section }: { row: Row; section: SectionId }) {
         <Place row={row} />
         <Badge badge={row.badge} />
       </div>
-      <h3 className="mt-3 text-base font-bold leading-snug text-foreground">{row.title}</h3>
-      <p className="mt-0.5 text-sm text-muted-foreground">{row.org}</p>
+      <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+        <StateMap scope={row.scope} state={row.state} />
+        <div className="min-w-0">
+          <h3 className="text-base font-bold leading-snug text-foreground">{row.title}</h3>
+          <p className="mt-0.5 text-sm text-muted-foreground">{row.org}</p>
+        </div>
+      </div>
       <p className="mt-3 text-sm text-foreground">
         <span className="text-muted-foreground">Post: </span>
         {row.post}
@@ -113,14 +118,17 @@ function ExamListRow({ row, section }: { row: Row; section: SectionId }) {
       params={{ section, id: row.id }}
       className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-4 text-left transition-colors hover:bg-accent/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_auto_auto] md:px-5"
     >
-      <div className="min-w-0">
-        <h3 className="truncate text-sm font-bold text-foreground">{row.title}</h3>
-        <p className="truncate text-sm text-muted-foreground">
-          {row.post}
-          {row.vacancies > 0 && ` · ${row.vacancies.toLocaleString("en-IN")} vacancies`}
-        </p>
-        <div className="mt-1">
-          <Place row={row} />
+      <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+        <StateMap scope={row.scope} state={row.state} className="size-10 p-1.5" />
+        <div className="min-w-0">
+          <h3 className="truncate text-sm font-bold text-foreground">{row.title}</h3>
+          <p className="truncate text-sm text-muted-foreground">
+            {row.post}
+            {row.vacancies > 0 && ` · ${row.vacancies.toLocaleString("en-IN")} vacancies`}
+          </p>
+          <div className="mt-1">
+            <Place row={row} />
+          </div>
         </div>
       </div>
       <div className="col-span-2 row-start-2 flex flex-wrap gap-x-5 gap-y-1 text-sm md:col-span-1 md:row-start-auto">
@@ -145,20 +153,20 @@ export function ExamBoard({
   scope,
   view,
   qual,
+  stream,
   onSection,
   onScope,
   onView,
-  onQual,
 }: {
   section: SectionId;
   scope: ScopeFilter;
   view: ViewMode;
-  /** Visitor's qualification; only narrows Online Forms. */
+  /** Visitor's qualification and degree; narrow every section. */
   qual: QualLevel | null;
+  stream: Stream | null;
   onSection: (s: SectionId) => void;
   onScope: (s: ScopeFilter) => void;
   onView: (v: ViewMode) => void;
-  onQual: (q: QualLevel | null) => void;
 }) {
   const today = useToday();
   const [query, setQuery] = useState("");
@@ -166,11 +174,10 @@ export function ExamBoard({
 
   const rows = useMemo(() => buildRows(section, today), [section, today]);
   const q = query.trim().toLowerCase();
-  const activeQual = section === "forms" ? qual : null;
   const visible = rows.filter(
     (r) =>
       (scope === "all" || r.scope === scope) &&
-      (!activeQual || !r.minQualification || qualifies(activeQual, r.minQualification)) &&
+      (!qual || matchesExam(qual, stream, r)) &&
       (q === "" || `${r.title} ${r.org} ${r.post} ${r.state}`.toLowerCase().includes(q)),
   );
 
@@ -298,51 +305,11 @@ export function ExamBoard({
         </div>
       </div>
 
-      {section === "forms" && (
-        <div
-          role="group"
-          aria-label="Your qualification"
-          className="mt-4 rounded-xl border border-border bg-card p-4"
-        >
-          <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <GraduationCap className="size-4 shrink-0 text-primary" />
-            Your qualification
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {QUAL_LEVELS.map((l) => {
-              const on = l.id === qual;
-              return (
-                <button
-                  key={l.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => onQual(on ? null : l.id)}
-                  className={cn(
-                    "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                    on
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background text-muted-foreground hover:border-primary hover:text-primary",
-                  )}
-                >
-                  {l.label}
-                </button>
-              );
-            })}
-          </div>
-          {qual && (
-            <p className="mt-3 text-sm text-muted-foreground" data-testid="qual-summary">
-              {visible.length} {visible.length === 1 ? "form" : "forms"} you can apply for with{" "}
-              {qualLabel(qual)}.{" "}
-              <button
-                type="button"
-                onClick={() => onQual(null)}
-                className="font-semibold text-primary underline-offset-2 hover:underline"
-              >
-                Show all
-              </button>
-            </p>
-          )}
-        </div>
+      {qual && (
+        <p className="mt-4 text-sm text-muted-foreground" data-testid="qual-summary">
+          {visible.length} of {rows.length} shown for {qualLabel(qual)}
+          {stream ? ` · ${degreeLabel(qual, stream)}` : ""}.
+        </p>
       )}
 
       <div
