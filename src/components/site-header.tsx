@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { Calculator, Menu } from "lucide-react";
 import logo from "@/assets/govtexam-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,8 +11,8 @@ import {
 
 export const NAV = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact Us" },
+  { to: "/about", label: "About Us" },
 ] as const;
 
 export function Brand() {
@@ -28,7 +28,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-sm">
       <div className="grid h-16 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 sm:px-6 lg:px-10">
         <Brand />
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <div className="col-start-3 flex items-center justify-end gap-2">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -39,8 +40,13 @@ export function SiteHeader() {
               {n.label}
             </Link>
           ))}
-        </nav>
-        <div className="col-start-3 flex shrink-0 items-center gap-2">
+          </nav>
+          <Button asChild size="sm" className="hidden rounded-lg bg-amber-400 text-slate-950 shadow-sm hover:bg-amber-300 md:inline-flex">
+            <Link to="/marks-calculator">
+              <Calculator className="size-3.5" />
+              Marks Calculator
+            </Link>
+          </Button>
           <nav className="flex items-center gap-2" aria-label="Account">
             <Button asChild variant="ghost" size="sm">
               <Link to="/login">Login</Link>
@@ -61,6 +67,9 @@ export function SiteHeader() {
                   <Link to={n.to}>{n.label}</Link>
                 </DropdownMenuItem>
               ))}
+              <DropdownMenuItem asChild>
+                <Link to="/marks-calculator">Marks Calculator</Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
