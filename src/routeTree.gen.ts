@@ -10,11 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as MarksCalculatorRouteImport } from './routes/marks-calculator'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MarksCalculatorRouteImport } from './routes/marks-calculator'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -23,11 +23,6 @@ import { Route as ExamSectionIdRouteImport } from './routes/exam.$section.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MarksCalculatorRoute = MarksCalculatorRouteImport.update({
-  id: '/marks-calculator',
-  path: '/marks-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -48,6 +43,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarksCalculatorRoute = MarksCalculatorRouteImport.update({
+  id: '/marks-calculator',
+  path: '/marks-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -73,11 +73,11 @@ const ExamSectionIdRoute = ExamSectionIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/marks-calculator': typeof MarksCalculatorRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/login': typeof LoginRoute
+  '/marks-calculator': typeof MarksCalculatorRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/register': typeof RegisterRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -85,11 +85,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/marks-calculator': typeof MarksCalculatorRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/login': typeof LoginRoute
+  '/marks-calculator': typeof MarksCalculatorRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/register': typeof RegisterRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -98,11 +98,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/marks-calculator': typeof MarksCalculatorRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/login': typeof LoginRoute
+  '/marks-calculator': typeof MarksCalculatorRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/register': typeof RegisterRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -112,11 +112,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/marks-calculator'
     | '/about'
     | '/contact'
     | '/disclaimer'
     | '/login'
+    | '/marks-calculator'
     | '/privacy-policy'
     | '/register'
     | '/sitemap.xml'
@@ -124,11 +124,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/marks-calculator'
     | '/about'
     | '/contact'
     | '/disclaimer'
     | '/login'
+    | '/marks-calculator'
     | '/privacy-policy'
     | '/register'
     | '/sitemap.xml'
@@ -136,11 +136,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/marks-calculator'
     | '/about'
     | '/contact'
     | '/disclaimer'
     | '/login'
+    | '/marks-calculator'
     | '/privacy-policy'
     | '/register'
     | '/sitemap.xml'
@@ -149,11 +149,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  MarksCalculatorRoute: typeof MarksCalculatorRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
   LoginRoute: typeof LoginRoute
+  MarksCalculatorRoute: typeof MarksCalculatorRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RegisterRoute: typeof RegisterRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -167,13 +167,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/marks-calculator': {
-      id: '/marks-calculator'
-      path: '/marks-calculator'
-      fullPath: '/marks-calculator'
-      preLoaderRoute: typeof MarksCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -202,6 +195,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marks-calculator': {
+      id: '/marks-calculator'
+      path: '/marks-calculator'
+      fullPath: '/marks-calculator'
+      preLoaderRoute: typeof MarksCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -241,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
   LoginRoute: LoginRoute,
+  MarksCalculatorRoute: MarksCalculatorRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RegisterRoute: RegisterRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
